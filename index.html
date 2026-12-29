@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR" data-site>
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3b3a" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#082b2a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bolsas"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="app.webmanifest">
+<title>Bolsas e congressos</title><link rel="stylesheet" href="v/20261229-032947-00d6/estilo.css"><link rel="stylesheet" href="v/20261229-032947-00d6/site.css"><script src="v/20261229-032947-00d6/site.js" data-base="v/20261229-032947-00d6/" data-scripts="app.js painel.js atualizacao.js bolsas.js compatibilidade.js candidaturas.js congressos.js" defer></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="logo" viewBox="6 8 88 82"><g fill="none" stroke="#ffc24b" stroke-width="5.500" stroke-linecap="round"><circle cx="50" cy="60" r="27"/><ellipse cx="50" cy="60" rx="11.500" ry="27"/><path d="M23.500 64h53"/></g><path class="corte" d="M50 13 91 31 50 49 9 31Z" stroke-width="9" stroke-linejoin="round"/><path d="M50 15 87.500 31 50 47 12.500 31Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M86 33.500v15.500" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="86" cy="54" r="5.500" fill="#ffc24b"/></symbol>
+  <symbol id="i-viagem" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.500-3.500C21 6 21.500 4 21 3c-1-.5-3 0-4.500 1.500L13 8 4.800 6.200c-.5-.1-.9.1-1.100.5l-.3.5c-.2.5-.1 1 .3 1.300L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.500 5.300c.3.4.8.5 1.300.3l.5-.2c.4-.3.6-.7.5-1.200z"/></symbol>
+  <symbol id="i-alimentacao" viewBox="0 0 24 24"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 0-3.500 3-3.500 6.500S15 14 17 14"/></symbol>
+  <symbol id="i-hospedagem" viewBox="0 0 24 24"><path d="M3 19V6M3 16h18M21 19v-6a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.500" r="1.800"/></symbol>
+  <symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol>
+  <symbol id="i-pasta" viewBox="0 0 24 24"><path d="M3 18V6a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 13.500l2 2 4-4"/></symbol>
+  <symbol id="i-folha" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-agenda" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+</svg>
+<header><div class="faixa">
+  <div class="marca-app"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><h1>Bolsas e congressos</h1></div>
+  <nav aria-label="Seções"><button type="button" data-aba="bolsas"><svg class="icone" aria-hidden="true"><use href="#i-globo"/></svg>Bolsas</button><button type="button" data-aba="candidaturas"><svg class="icone" aria-hidden="true"><use href="#i-pasta"/></svg>Candidaturas</button><button type="button" data-aba="curriculo"><svg class="icone" aria-hidden="true"><use href="#i-folha"/></svg>Currículo</button><button type="button" data-aba="conta-perfil"><svg class="icone" aria-hidden="true"><use href="#i-pessoa"/></svg>Perfil</button><button type="button" class="discreta" data-aba="congressos"><svg class="icone" aria-hidden="true"><use href="#i-agenda"/></svg>Congressos</button></nav>
+  <div class="acoes">
+    <label id="troca" hidden>Perfil <select id="perfis"></select></label>
+    <button type="button" class="leve" id="novo" hidden>Novo perfil</button>
+    <button type="button" class="leve" id="fechar">Fechar o app</button>
+  </div>
+</div></header>
+<div id="painel" class="painel" hidden><div>
+  <section aria-labelledby="t-bolsas">
+    <div class="topo"><div><h2 id="t-bolsas" tabindex="-1">Bolsas de intercâmbio</h2><p class="nota" id="t-destinos"></p></div></div>
+    <div class="mundo"><div id="mapa"></div><div id="destinos" role="group" aria-label="Filtrar por destino"></div></div>
+  </section>
+  <section class="proximos" aria-labelledby="t-proximos" hidden><h3 id="t-proximos">Próximos prazos</h3><ol id="proximos"></ol></section>
+</div></div>
+<main id="bolsas" hidden>
+  <div class="topo"><div><h2 id="t-lista">Todas as bolsas</h2><p class="nota" id="resumo">Carregando as bolsas.</p></div><button type="button" id="buscar">Buscar agora</button></div>
+  <p id="andamento" role="status"></p>
+  <details class="extra atualizacao" id="atualizacao-bolsa" hidden></details>
+  <section id="avisos" aria-labelledby="t-avisos" hidden><h3 id="t-avisos">Novidades que combinam com você</h3><ul id="lista-avisos"></ul><button type="button" class="leve menor" id="vistos">Marcar como vistas</button></section>
+  <div id="painel-nota" hidden><p id="texto-nota"></p><button type="button" class="leve" id="comparar">Comparar com o meu currículo</button></div>
+  <form id="filtros">
+    <label>Situação <select name="situacao"><option value="abertas">Não encerradas</option><option value="encerrada">Encerradas</option><option value="">Todas</option></select></label>
+    <label>Destino <select name="continente"><option value="">Todos</option><option>América do Norte</option><option>Europa</option><option>Ásia</option><option>Oceania</option><option>América do Sul</option><option>Vários</option></select></label>
+    <label>O que paga <select name="selo"><option value="">Tudo</option><option value="ideal">Ideal ou acima da média</option><option value="avaliar">Para avaliar</option><option value="nao_informado">Não informado</option></select></label>
+    <label>Ordem <select name="ordem"><option value="">Menor exigência de formação</option><option value="combina">Mais compatíveis primeiro</option></select></label>
+    <label class="marca"><input type="checkbox" name="minha"> Só as que aceitam a minha escolaridade</label>
+    <label class="marca"><input type="checkbox" name="combina"> Só as que combinam com o meu currículo, no todo ou em parte</label>
+  </form>
+  <p class="nota legenda">O que a bolsa paga, na ordem viagem, alimentação e hospedagem: <span><i class="sim"></i> paga</span><span><i class="nao"></i> não paga</span><span><i></i> o edital não informa</span></p>
+  <div id="lista"></div>
+  <details class="extra" id="so-computador"><summary>Busca automática</summary><div><p id="texto-agenda">Consultando o Windows.</p><button type="button" class="leve" id="mudar-agenda" hidden></button></div></details>
+  <details class="extra" id="link-edital"><summary>Adicionar um edital pelo link</summary>
+    <form id="link"><label>Endereço do edital <input name="url" type="url" maxlength="2000" required></label><button type="submit">Ler edital</button><p id="aviso-link" role="status"></p></form></details>
+  <details class="extra"><summary id="t-fontes">Fontes consultadas</summary><div id="fontes"></div></details>
+  <details class="extra" id="caixa-vigia"><summary id="t-vigia">Instituições em observação</summary><p class="nota">Vieram das suas planilhas, mas a página do programa ainda não foi achada. O app olha o site a cada busca, sem gastar o limite do Claude, e inclui a bolsa quando encontrar.</p><div id="vigia"></div></details>
+</main>
+<main id="candidaturas" hidden>
+  <h2 id="t-cand" tabindex="-1">Suas candidaturas</h2>
+  <p class="nota" id="resumo-cand"></p>
+  <p id="aviso-cand" class="erro" role="status"></p>
+  <div id="lista-cand"></div>
+</main>
+<main id="congressos" hidden>
+  <div class="topo">
+    <div><h2>Congressos e eventos</h2><p class="nota" id="resumo-eventos">Carregando os eventos.</p></div>
+    <button type="button" class="leve" id="buscar-eventos">Buscar eventos</button>
+  </div>
+  <p id="andamento-eventos" role="status"></p>
+  <details class="extra atualizacao" id="atualizacao-evento" hidden></details>
+  <form id="filtros-eventos">
+    <fieldset><legend>Área de interesse</legend><div id="areas" class="opcoes"></div></fieldset>
+    <fieldset><legend>Só eventos</legend><div class="opcoes">
+      <label class="opcao"><input type="checkbox" name="online">Online</label><label class="opcao"><input type="checkbox" name="gratuito">Gratuitos</label>
+      <label class="opcao"><input type="checkbox" name="trabalhos">Que recebem trabalhos científicos</label><label class="opcao"><input type="checkbox" name="falo" checked>Nos idiomas que eu falo</label></div></fieldset>
+  </form>
+  <p class="nota">O app não avalia a qualidade do evento. Antes de pagar ou enviar um trabalho, confira quem organiza e quem compõe a comissão científica.</p>
+  <div id="lista-eventos"></div>
+  <details class="extra"><summary id="t-fontes-eventos">Fontes consultadas</summary><div id="fontes-eventos"></div></details>
+</main>
+<main id="conta-perfil" class="colunas" hidden>
+  <form id="perfil" novalidate>
+    <h2 id="titulo">Crie o seu perfil</h2>
+    <p class="nota">O que você mudar aqui fica só neste celular. Preencha a escolaridade e os idiomas para usar os filtros.</p>
+    <div class="par">
+      <label id="nome-perfil">Nome completo <input name="nome" maxlength="120" autocomplete="name" required></label>
+      <label>Nacionalidade <input name="nacionalidade" maxlength="60" required></label>
+    </div>
+    <label>Escolaridade
+      <select name="escolaridade" required>
+        <option value="">Escolha</option><option value="0">Sem diploma</option><option value="1">Ensino médio completo</option>
+        <option value="2">Graduação em andamento</option><option value="3">Graduação completa</option>
+        <option value="4">Mestrado em andamento ou completo</option><option value="5">Doutorado em andamento</option>
+        <option value="6">Doutorado completo</option>
+      </select></label>
+    <fieldset>
+      <legend>Idiomas que você fala</legend>
+      <p class="nota">Os congressos serão filtrados por estes idiomas.</p>
+      <div id="idiomas"></div>
+      <button type="button" class="leve" id="mais">Adicionar idioma</button>
+    </fieldset>
+    <label>Áreas de interesse <span class="nota">Opcional, separadas por vírgula</span>
+      <input name="areas" maxlength="400"></label>
+    <p id="aviso" role="status"></p>
+    <div class="acoes"><button type="submit" id="salvar">Salvar perfil</button><button type="button" class="leve" id="excluir" hidden>Excluir perfil</button></div>
+  </form>
+  <section aria-labelledby="t-site"><h2 id="t-site">Este celular</h2><p id="site-quando"></p>
+    <p>As candidaturas que você acompanhar aqui ficam só neste celular. Elas não vão para o computador nem para outros aparelhos.</p>
+    <div class="acoes"><button type="button" class="leve" id="site-descartar">Apagar o que salvei aqui</button></div></section>
+  <section aria-labelledby="t-uso" id="uso-claude">
+    <h2 id="t-uso">Uso do Claude nesta semana</h2>
+    <p id="uso">Carregando o consumo.</p>
+    <div class="barra" aria-hidden="true"><svg viewBox="0 0 260 10" preserveAspectRatio="none"><rect id="cheio" width="0" height="10"/></svg></div>
+    <p class="nota" id="regra"></p>
+    <h3>Conta do Claude</h3>
+    <p id="conta">Verificando a conexão.</p>
+    <button type="button" id="conectar" hidden>Conectar conta</button>
+    <button type="button" class="leve" id="verificar" hidden>Verificar de novo</button>
+    <div id="site" hidden><h3>Site para outros celulares</h3><div id="site-passo" role="status">Verificando o site.</div></div>
+    <div id="celular" hidden><h3>Usar no celular</h3><div id="celular-passo" role="status">Verificando o Tailscale.</div></div>
+  </section>
+</main>
+<template id="linha">
+  <div class="idioma">
+    <label>Idioma <input data-c="idioma" maxlength="40"></label>
+    <label>Nível <select data-c="nivel"><option value="">Escolha</option><option>Básico</option><option>Intermediário</option><option>Avançado</option><option>Nativo</option></select></label>
+    <button type="button" class="leve">Remover</button>
+  </div>
+</template>
+<div id="site-novo" role="status" hidden><span>Há dados novos.</span><button type="button">Atualizar</button></div>
+<script src="v/20261229-032947-00d6/instalar.js"></script>
+</body></html>
